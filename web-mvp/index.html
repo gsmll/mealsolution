@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MealScan MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MealScan MVP</p>
+          <h1>Camera meal scan</h1>
+        </div>
+        <div class="status-pill" id="serverStatus">Local mode</div>
+      </header>
+
+      <main class="workspace">
+        <section class="camera-pane" aria-label="Camera scan">
+          <div class="video-frame">
+            <video id="camera" autoplay playsinline muted></video>
+            <canvas id="sampleCanvas" width="160" height="120" hidden></canvas>
+            <canvas id="photoCanvas" hidden></canvas>
+            <div class="scan-lines" aria-hidden="true"></div>
+            <div class="gate-badge" id="gateBadge">Camera idle</div>
+          </div>
+
+          <div class="gate-panel">
+            <div class="meter-row">
+              <span>Food detected</span>
+              <strong id="confidenceLabel">0%</strong>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div id="confidenceFill"></div>
+            </div>
+            <div class="metric-grid">
+              <div>
+                <span>Warm color</span>
+                <strong id="warmMetric">0%</strong>
+              </div>
+              <div>
+                <span>Texture</span>
+                <strong id="textureMetric">0%</strong>
+              </div>
+              <div>
+                <span>Plate light</span>
+                <strong id="plateMetric">0%</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="primary" id="startCamera">Start camera</button>
+            <button id="uploadPhoto">Take photo</button>
+            <button id="scanMeal" disabled>Scan meal</button>
+            <button id="demoMeal">Demo frame</button>
+            <button id="toggleAR" class="ar-button">AR: OFF</button>
+          </div>
+          <input id="photoInput" type="file" accept="image/*" capture="environment" hidden />
+        </section>
+
+        <section class="meal-pane" aria-label="Meal estimate">
+          <div class="meal-form">
+            <label for="modelSelect">VLM Model</label>
+            <select id="modelSelect">
+              <option value="">Default (nemotron-omni-30b)</option>
+              <option value="google/gemma-4-31b-it">Gemma 4 31B</option>
+              <option value="meta/llama-3.2-90b-vision-instruct">Llama 3.2 90B Vision</option>
+              <option value="meta/llama-3.2-11b-vision-instruct">Llama 3.2 11B Vision</option>
+              <option value="moonshotai/kimi-k2.6">Kimi K2.6</option>
+            </select>
+
+            <label for="mealHint">Meal hint</label>
+            <input
+              id="mealHint"
+              type="text"
+              placeholder="e.g. chicken burrito bowl, pasta, salad"
+              autocomplete="off"
+            />
+
+            <div class="control-block">
+              <span>Portion</span>
+              <div class="segmented" role="radiogroup" aria-label="Portion">
+                <label><input type="radio" name="portion" value="small" /> Small</label>
+                <label><input type="radio" name="portion" value="regular" checked /> Regular</label>
+                <label><input type="radio" name="portion" value="large" /> Large</label>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <span>Likely hidden calories</span>
+              <div class="checks">
+                <label><input type="checkbox" value="oil" /> Oil</label>
+                <label><input type="checkbox" value="butter" /> Butter</label>
+                <label><input type="checkbox" value="cream" /> Cream</label>
+                <label><input type="checkbox" value="dressing" /> Dressing</label>
+                <label><input type="checkbox" value="sugar" /> Sugar</label>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <label for="eatenRange">Percent eaten <strong id="eatenLabel">100%</strong></label>
+              <input id="eatenRange" type="range" min="25" max="100" value="100" step="5" />
+            </div>
+          </div>
+
+          <div class="result-panel" id="resultPanel">
+            <div class="empty-state">
+              <strong>No scan yet</strong>
+              <span>Start the camera or load the demo frame.</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./ar-detector.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

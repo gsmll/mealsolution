@@ -1,0 +1,76 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.local
+
+# Dependencies
+node_modules/
+mobile-expo/node_modules/
+.tools/
+
+# Expo / React Native
+.expo/
+mobile-expo/.expo/
+mobile-expo/.expo-shared/
+mobile-expo/dist/
+mobile-expo/build/
+mobile-expo/web-build/
+mobile-expo/android/
+mobile-expo/ios/
+
+# Local Python / ML runtime
+.venv/
+.venv-portion/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Downloaded model weights and third-party source checkouts
+models/
+third_party/
+*.pt
+*.pth
+*.onnx
+*.tflite
+!mobile-expo/assets/food-not-food.tflite
+*.safetensors
+
+# Generated app/server state
+server/data/
+server/**/*.log
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Generated eval outputs and scratch media
+review-frames*/
+review-sheets*/
+web-mvp/assets/review.mov
+server/eval/food-gate-real-images/
+server/eval/gate-fixtures/*.ppm
+server/eval/*-results.json
+server/eval/comparative-eval-*.json
+server/eval/model-smoke-test-results.json
+server/eval/image-dataset-results.json
+server/eval/food-gate-dataset-results.json
+server/eval/mobile-food-gate-results.json
+
+# Build outputs
+dist/
+build/
+coverage/
+.nyc_output/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/

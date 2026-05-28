@@ -1,0 +1,211 @@
+[
+  {
+    "name": "Trader Joe's Chicken Tikka Masala package",
+    "analysis": {
+      "source": "fixture-vlm",
+      "model": "fixture",
+      "label": "Trader Joe's Chicken Tikka Masala",
+      "confidence": 0.76,
+      "nutritionSource": "vlm_estimate",
+      "resolutionStatus": "estimated",
+      "estimatedFallback": false,
+      "qualityFlags": [],
+      "calories": 430,
+      "calorieRange": [320, 560],
+      "analysisMode": "packaged_product",
+      "productClues": {
+        "brand": "Trader Joe's",
+        "productName": "Chicken Tikka Masala",
+        "visibleText": ["Trader Joe's", "Chicken Tikka Masala", "frozen entree"],
+        "barcode": ""
+      },
+      "portionGrams": 255,
+      "macros": { "protein": 18, "carbs": 44, "fat": 16, "fiber": 2 },
+      "items": [],
+      "hiddenCalorieRisks": [],
+      "questions": [],
+      "notes": ""
+    },
+    "expected": {
+      "nutritionSource": "openfoodfacts",
+      "calories": 360,
+      "toleranceCalories": 5
+    }
+  },
+  {
+    "name": "Unknown packaged curry fallback",
+    "analysis": {
+      "source": "fixture-vlm",
+      "model": "fixture",
+      "label": "Unclear packaged lamb vindaloo",
+      "confidence": 0.48,
+      "nutritionSource": "vlm_estimate",
+      "resolutionStatus": "estimated",
+      "estimatedFallback": false,
+      "qualityFlags": [],
+      "calories": 520,
+      "calorieRange": [390, 650],
+      "analysisMode": "packaged_product",
+      "productClues": {
+        "brand": "",
+        "productName": "Lamb Vindaloo",
+        "visibleText": ["lamb vindaloo"],
+        "barcode": ""
+      },
+      "portionGrams": 300,
+      "macros": { "protein": 22, "carbs": 48, "fat": 25, "fiber": 4 },
+      "items": [],
+      "hiddenCalorieRisks": [],
+      "questions": [],
+      "notes": ""
+    },
+    "expected": {
+      "allowFallback": true
+    }
+  },
+  {
+    "name": "Visible chicken rice meal generic calculation",
+    "analysis": {
+      "source": "fixture-vlm",
+      "model": "fixture",
+      "label": "Chicken with rice and vegetables",
+      "confidence": 0.7,
+      "nutritionSource": "vlm_estimate",
+      "resolutionStatus": "estimated",
+      "estimatedFallback": false,
+      "qualityFlags": [],
+      "calories": 700,
+      "calorieRange": [520, 840],
+      "analysisMode": "visible_food",
+      "productClues": {
+        "brand": "",
+        "productName": "",
+        "visibleText": [],
+        "barcode": ""
+      },
+      "nutritionLabel": {
+        "servingSizeText": "",
+        "servingGrams": 0,
+        "calories": 0,
+        "macros": { "protein": 0, "carbs": 0, "fat": 0, "fiber": 0 },
+        "confidence": 0
+      },
+      "components": [
+        { "name": "grilled chicken", "portionGrams": 140, "preparation": "grilled", "visible": true, "confidence": 0.8 },
+        { "name": "white rice", "portionGrams": 180, "preparation": "steamed", "visible": true, "confidence": 0.75 },
+        { "name": "vegetables", "portionGrams": 90, "preparation": "cooked", "visible": true, "confidence": 0.65 }
+      ],
+      "portionGrams": 410,
+      "macros": { "protein": 38, "carbs": 60, "fat": 18, "fiber": 5 },
+      "items": [],
+      "hiddenCalorieRisks": ["oil"],
+      "questions": [],
+      "notes": ""
+    },
+    "expected": {
+      "nutritionSourceOneOf": ["usda_fdc", "generic_ingredient_database"]
+    }
+  },
+  {
+    "name": "Visible nutrition facts panel",
+    "analysis": {
+      "source": "fixture-vlm",
+      "model": "fixture",
+      "label": "Packaged meal from visible Nutrition Facts",
+      "confidence": 0.62,
+      "nutritionSource": "vlm_estimate",
+      "resolutionStatus": "estimated",
+      "estimatedFallback": false,
+      "qualityFlags": [],
+      "calories": 0,
+      "calorieRange": [0, 0],
+      "analysisMode": "nutrition_label",
+      "productClues": {
+        "brand": "",
+        "productName": "",
+        "visibleText": ["Nutrition Facts", "Calories 420", "Protein 23g"],
+        "barcode": ""
+      },
+      "nutritionLabel": {
+        "servingSizeText": "1 container (300g)",
+        "servingGrams": 300,
+        "calories": 420,
+        "macros": { "protein": 23, "carbs": 50, "fat": 14, "fiber": 5 },
+        "confidence": 0.82
+      },
+      "components": [],
+      "portionGrams": 300,
+      "macros": { "protein": 0, "carbs": 0, "fat": 0, "fiber": 0 },
+      "items": [],
+      "hiddenCalorieRisks": [],
+      "questions": [],
+      "notes": ""
+    },
+    "expected": {
+      "nutritionSource": "visible_nutrition_label",
+      "calories": 420,
+      "toleranceCalories": 0
+    }
+  },
+  {
+    "name": "Restaurant menu context match",
+    "payload": {
+      "mealHint": "spicy chicken bowl",
+      "menuContext": {
+        "restaurant": "Test Kitchen",
+        "items": [
+          {
+            "id": "tk-spicy-chicken-bowl",
+            "restaurant": "Test Kitchen",
+            "name": "Spicy Chicken Bowl",
+            "official": true,
+            "calories": 640,
+            "portionGrams": 430,
+            "macros": { "protein": 42, "carbs": 72, "fat": 20, "fiber": 8 }
+          }
+        ]
+      }
+    },
+    "analysis": {
+      "source": "fixture-vlm",
+      "model": "fixture",
+      "label": "Spicy chicken bowl",
+      "confidence": 0.68,
+      "nutritionSource": "vlm_estimate",
+      "resolutionStatus": "estimated",
+      "estimatedFallback": false,
+      "qualityFlags": [],
+      "calories": 780,
+      "calorieRange": [590, 920],
+      "analysisMode": "menu_item",
+      "productClues": {
+        "brand": "",
+        "productName": "",
+        "visibleText": [],
+        "barcode": ""
+      },
+      "nutritionLabel": {
+        "servingSizeText": "",
+        "servingGrams": 0,
+        "calories": 0,
+        "macros": { "protein": 0, "carbs": 0, "fat": 0, "fiber": 0 },
+        "confidence": 0
+      },
+      "components": [
+        { "name": "chicken", "portionGrams": 140, "preparation": "grilled", "visible": true, "confidence": 0.8 },
+        { "name": "rice", "portionGrams": 180, "preparation": "cooked", "visible": true, "confidence": 0.75 }
+      ],
+      "portionGrams": 430,
+      "macros": { "protein": 40, "carbs": 80, "fat": 26, "fiber": 8 },
+      "items": [],
+      "hiddenCalorieRisks": ["sauce"],
+      "questions": [],
+      "notes": ""
+    },
+    "expected": {
+      "nutritionSource": "official_restaurant_menu",
+      "calories": 640,
+      "toleranceCalories": 0
+    }
+  }
+]

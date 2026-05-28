@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "MealScan MVP",
+    "slug": "mealscan-mvp",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#f5f7f3"
+    },
+    "ios": {
+      "bundleIdentifier": "com.mealscan.mvp",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "MealScan uses the camera to capture meal photos for nutrition estimates.",
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        },
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.mealscan.mvp",
+      "permissions": [
+        "CAMERA"
+      ]
+    },
+    "plugins": [
+      "expo-build-properties"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "867dd582-c837-45c1-afab-26104a8d9561"
+      }
+    }
+  }
+}

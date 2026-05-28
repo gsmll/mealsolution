@@ -1,0 +1,40 @@
+{
+  "goal": "Tune the passive meal pipeline against real images and measured or verified nutrition, not hand-written query fixtures.",
+  "targets": {
+    "foodGate": {
+      "foodRecallMin": 95,
+      "notFoodSpecificityMin": 95,
+      "notes": "Pixel heuristics are only allowed to reject obvious blanks. Random non-food requires a semantic food/not-food classifier."
+    },
+    "nutrition": {
+      "calorieMapeTarget": 20,
+      "calorieMaeTarget": 75,
+      "notes": "Measured meal images should use Nutrition5k-derived rows. Packaged/restaurant records should be exact when product/menu context is available."
+    }
+  },
+  "datasets": [
+    {
+      "name": "Nutrition5k-derived food nutrients",
+      "source": "sunli1201/food-nutrients",
+      "task": "restaurant-style and home/prepared meal calorie estimation from real images",
+      "script": "npm run eval:image-dataset -- --sample=5 --offset=0"
+    },
+    {
+      "name": "Food vs Not Food",
+      "source": "avnishs17/food_not_food",
+      "task": "food/no-food gate false positive and false negative testing",
+      "script": "python server/eval/food_gate_dataset_eval.py --sample-per-class 20 --seed 7"
+    },
+    {
+      "name": "Packaged product fixtures",
+      "source": "Open Food Facts plus local scan frames",
+      "task": "frozen packaged meals and nutrition label / product matching",
+      "script": "npm run eval:resolver"
+    }
+  ],
+  "knownGaps": [
+    "The current browser gate is a heuristic and fails on semantically non-food but visually textured images.",
+    "A production wearable should run a small quantized food/not-food classifier locally before uploading or calling a VLM.",
+    "Nutrition5k-style portion errors require multi-frame capture, depth cues, fiducials, or learned user corrections."
+  ]
+}

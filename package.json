@@ -1,0 +1,20 @@
+{
+  "name": "mealscan-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Camera meal scan MVP with NVIDIA/OpenAI VLM backend routing.",
+  "scripts": {
+    "start": "node server/analysis-server.js",
+    "check": "node server/eval/check-syntax.js",
+    "check:no-eval-leakage": "node server/eval/check-no-eval-leakage.js",
+    "eval:image-dataset": "node server/eval/run-image-dataset-eval.js",
+    "eval:resolver": "node server/eval/run-eval.js",
+    "eval:gate": "node server/eval/run-gate-eval.js",
+    "eval:gate-dataset": "python server/eval/food_gate_dataset_eval.py",
+    "eval:gate-images": "node server/eval/run-gate-image-eval.js",
+    "eval:mobile-food-gate": "node server/eval/run-mobile-food-gate-eval.js",
+    "eval:portion": "node server/eval/run-portion-model-eval.js",
+    "eval:semantic-gate": "node server/eval/run-semantic-gate-dataset-eval.js"
+  },
+  "dependencies": {}
+}
